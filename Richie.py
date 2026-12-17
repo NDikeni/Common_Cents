@@ -111,7 +111,7 @@ async def completeness_check(update: Update, context: ContextTypes.DEFAULT_TYPE)
     else:
         return COMPLETENESS_CHECK
 
-async def save_to_db(transaction: Transaction, trans_type: Str):
+async def save_to_db(transaction: Transaction, trans_type: str):
     '''Saves the user input to the SQL server
 
         Returns the result messgae

@@ -1,0 +1,405 @@
+:root {
+  --desktop-blue: #1a4d8f;
+  --titlebar-blue: #1649c8;
+  --paper-cream: #f7f4ec;
+  --envelope-paper: #fdfbf6;
+  --ink-dark: #1d1d1d;
+  --ink-muted: #6c6a64;
+  --coral-accent: #f07b54;
+  --airmail-red: #d9534f;
+  --border-soft: #dcd6c8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-screen textured retro desktop */
+.desktop {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--desktop-blue);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  padding: 14px 18px 46px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink-dark);
+}
+
+/* Main Retro Window filling the viewport */
+.retro-window {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-cream);
+  border: 2px solid var(--ink-dark);
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.35);
+}
+
+.window-titlebar {
+  background: var(--titlebar-blue);
+  color: #ffffff;
+  padding: 0.45rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-bottom: 2px solid var(--ink-dark);
+  flex-shrink: 0;
+}
+
+.window-controls button {
+  width: 22px;
+  height: 22px;
+  margin-left: 5px;
+  background: var(--paper-cream);
+  border: 1.5px solid var(--ink-dark);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Horizontal 2-Column Split */
+.dashboard-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px dashed var(--border-soft);
+}
+
+.panel-header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+}
+
+.panel-subtitle {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* LEFT PANEL: 12 Category Envelopes */
+.left-panel {
+  padding: 1.15rem 1.25rem;
+  border-right: 2px solid var(--ink-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.envelopes-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding-right: 4px;
+}
+
+.envelope-card {
+  background: var(--envelope-paper);
+  border: 1.5px solid var(--ink-dark);
+  box-shadow: 3px 3px 0px rgba(29, 29, 29, 0.12);
+  padding: 0.65rem 0.7rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.envelope-card.over-budget {
+  border-color: var(--airmail-red);
+  background: #fff6f5;
+}
+
+.envelope-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 0.15rem;
+}
+
+.envelope-name {
+  font-weight: 700;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.envelope-stamp {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  border: 1px dashed var(--border-soft);
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+
+/* Semi-Circular Arc Gauge */
+.gauge-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 135px;
+  margin: 0 auto;
+}
+
+.gauge-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gauge-track {
+  fill: none;
+  stroke: #e7e3d8;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.gauge-progress {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+  /* =========================================================================
+     CSS TODO #1: Add a soft colored glow to the progress arc like the screenshot!
+     Hint: filter: drop-shadow(0px 0px 4px rgba(16, 185, 129, 0.35));
+     ========================================================================= */
+    filter: drop-shadow(0px 0px 4px rgba(16, 185, 129, 0.35));
+    }
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 18px;
+  text-align: center;
+}
+
+.gauge-label {
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.gauge-amount {
+  font-size: 0.98rem;
+  line-height: 1.15;
+  color: var(--ink-dark);
+}
+
+.gauge-remaining {
+  font-size: 0.68rem;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* RIGHT PANEL: 80% Feed (Top) / 20% Quick Add (Bottom) */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--paper-cream);
+}
+
+.feed-pane {
+  flex: 1;
+  min-height: 0;
+  padding: 1.15rem 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.ledger-table th {
+  position: sticky;
+  top: 0;
+  background: var(--paper-cream);
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 0.45rem 0.4rem;
+  border-bottom: 1.5px solid var(--ink-dark);
+}
+
+.ledger-table td {
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px dashed var(--border-soft);
+  vertical-align: middle;
+}
+
+.cell-date {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cell-store {
+  font-weight: 600;
+}
+
+.cell-desc {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.stamp-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  background: var(--envelope-paper);
+  border: 1.5px dashed var(--ink-dark);
+}
+
+.align-right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   CSS TODO #2: Style `.amount-income` and `.amount-expense`
+   Make income amounts bold green (e.g. #1b8a5a) and expense amounts bold dark
+   or terracotta (#c84b31) using a monospace font for clean alignment.
+   ========================================================================= */
+.amount-income {
+  font-weight: 700;
+  color: #1b8a5a;
+  font-family: bold monospace;
+}
+
+.amount-expense {
+  font-weight: 700;
+  color: #c84b31;
+  font-family: bold monospace;
+}
+
+/* QUICK ADD SLIP (Bottom ~20%) */
+.quick-add-pane {
+  flex-shrink: 0;
+  background: var(--envelope-paper);
+  border-top: 2px solid var(--ink-dark);
+  padding: 0.85rem 1.25rem;
+  /* Airmail striped accent along the top seam */
+  box-shadow: inset 0 4px 0 0 #ffffff,
+    inset 0 7px 0 0 var(--airmail-red);
+}
+
+.quick-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.quick-add-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.quick-add-row:last-child {
+  grid-template-columns: 0.9fr 1fr 0.95fr auto;
+}
+
+.quick-add-form input,
+.quick-add-form select {
+  width: 100%;
+  padding: 0.42rem 0.55rem;
+  background: #ffffff;
+  border: 1.5px solid var(--ink-dark);
+  font-size: 0.82rem;
+  font-family: inherit;
+}
+
+.btn-coral {
+  background: var(--coral-accent);
+  color: var(--ink-dark);
+  border: 1.5px solid var(--ink-dark);
+  box-shadow: 2.5px 2.5px 0px var(--ink-dark);
+  padding: 0.42rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   CSS TODO #3: Give `.btn-coral` a hover brightness tweak and a tactile
+   `:active` press-down effect using `transform: translate(2px, 2px)` and
+   `box-shadow: 0.5px 0.5px 0px var(--ink-dark);`
+   ========================================================================= */
+
+/* Retro Bottom Taskbar */
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background: var(--paper-cream);
+  border-top: 2px solid var(--ink-dark);
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.taskbar-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.taskbar-tab {
+  padding: 2px 10px;
+  border: 1.5px solid var(--ink-dark);
+  background: #ece7db;
+  font-weight: 600;
+}
+
+.taskbar-tab.active {
+  background: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--titlebar-blue);
+}
