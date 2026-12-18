@@ -8,7 +8,7 @@ export default function QuickAddForm({ categories, onAddTransaction }) {
   const [store, setStore] = useState("");
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState();
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState(categories[0]);
   const [type, setType] = useState("");
   // =========================================================================
   // TODO #6 (React Forms): Add useState hooks for the remaining 4 fields:
@@ -26,7 +26,28 @@ export default function QuickAddForm({ categories, onAddTransaction }) {
     if ((amount === "") || (store === "")){
       return
     }
+
+    const new_transaction = 
+    { id: `${Date.now()}`, //Unique ID needed for strings
+      date: date,
+      store: store,
+      description: description,
+      category: category,
+      amount: Number(amount),
+      type: type };
+    
+    onAddTransaction(new_transaction);
+
+    //Clear form
+    setDate(today);
+    setStore("");
+    setDescription("");
+    setCategory(categories[0]);
+    setAmount("");
+    setType("Expense");
+    
   };
+
 
   return (
     <form className="quick-add-form" onSubmit={handleSubmit}>
@@ -63,18 +84,20 @@ export default function QuickAddForm({ categories, onAddTransaction }) {
           onChange={(e) => setAmount(e.target.value)}
         />
 
-        <select /* TODO: bind value={category} and onChange */> 
+        <select value={category}
+        onChange={(e) => setCategory(e.target.value)} > 
+        
           {categories.map((cat) => (
-            <option key={cat} value={cat} onChange={(e) => setCategory(e.target.value)}>
+            <option key={cat} value={cat} >
               {cat}
             </option>
           ))}
         </select>
 
         {/* Income / Expense Toggle */}
-        <select /* TODO: bind value={type} and onChange */>
-          <option value="expense" onClick={setType("expense")}>Expense (-)</option>
-          <option value="income" onClick={setType("income")}>Income (+)</option>
+        <select value={type} onClick={(e) => {setType(type)}}>
+          <option value="expense">Expense (-)</option>
+          <option value="income">Income (+)</option>
         </select>
 
         <button type="submit" className="btn-coral">

@@ -364,7 +364,14 @@
   cursor: pointer;
   white-space: nowrap;
 }
+.btn-coral:hover{
+  filter: brightness(1.06);
+}
 
+.btn-coral:active{
+  transform: translate(2px, 2px);
+  box-shadow: 0.5px 0.5px 0px var(--ink-dark);
+}
 /* =========================================================================
    CSS TODO #3: Give `.btn-coral` a hover brightness tweak and a tactile
    `:active` press-down effect using `transform: translate(2px, 2px)` and

@@ -25,7 +25,7 @@ const INITIAL_TRANSACTIONS = [
   { id: 1, date: "2026-12-16", store: "Target", description: "Laundry detergent & wipes", category: "Cleaning", amount: 24.5, type: "expense" },
   { id: 2, date: "2026-12-15", store: "Uniqlo", description: "Winter sweater", category: "Clothes", amount: 59.9, type: "expense" },
   { id: 3, date: "2026-12-14", store: "CTA / Metra", description: "Weekend train pass", category: "Travel", amount: 35.0, type: "expense" },
-  { id: 4, date: "2026-12-12", store: "Northwestern", description: "MSG Leader paycheck", category: "Fixed", amount: 420.0, type: "income" },
+  { id: 4, date: "2026-12-12", store: "Freelancing", description: "Website paycheck", category: "Fixed", amount: 420.0, type: "income" },
   { id: 5, date: "2026-12-11", store: "CVS", description: "Shampoo & skincare", category: "Toiletries", amount: 32.4, type: "expense" },
   { id: 6, date: "2026-12-10", store: "Muji", description: "Gel pens & grid notebook", category: "Stationery", amount: 18.25, type: "expense" },
   { id: 7, date: "2026-12-08", store: "Amazon", description: "USB-C hub", category: "Tech", amount: 45.0, type: "expense" },
